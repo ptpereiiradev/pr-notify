@@ -1,4 +1,4 @@
-# RP Notifications
+# PR-NOTIFY
 
 A standalone NUI notification system for FiveM. It does not depend on ESX, QBCore, or any other framework.
 
