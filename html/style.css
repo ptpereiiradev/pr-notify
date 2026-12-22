@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --success: #35d07f;
+    --error: #ff5c70;
+    --warning: #ffb84d;
+    --info: #5ca9ff;
+    --background: rgba(15, 18, 25, 0.95);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
+}
+
+#notifications {
+    position: absolute;
+    top: 4.5vh;
+    right: 2.25vw;
+    width: min(400px, 90vw);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    --accent: var(--info);
+    position: relative;
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 13px;
+    align-items: start;
+    padding: 16px 16px 17px;
+    color: #f7f8fb;
+    background: linear-gradient(135deg, rgba(25, 29, 39, .97), rgba(12, 15, 22, .97));
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(0,0,0,.38), inset 0 0 34px color-mix(in srgb, var(--accent) 20%, transparent), inset 0 1px 0 rgba(255,255,255,.045);
+    backdrop-filter: blur(10px);
+    animation: enter .28s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.notification.leaving { animation: leave .25s ease-in forwards; }
+.notification.success { --accent: var(--success); }
+.notification.error { --accent: var(--error); }
+.notification.warning { --accent: var(--warning); }
+.notification.info { --accent: var(--info); }
+
+.icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.content { min-width: 0; }
+.title { margin: 1px 0 5px; color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: .15px; }
+.message { margin: 0; color: #bfc5d1; font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+
+.progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 50%, white));
+    border-radius: 0 0 12px 12px;
+    transform-origin: left;
+    animation: progress linear forwards;
+}
+
+@keyframes enter { from { opacity: 0; transform: translateX(35px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes leave { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(35px); } }
+@keyframes progress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+@media (max-width: 600px) {
+    #notifications {
+        top: 3vh;
+        right: 3vw;
+        width: 94vw;
+    }
+}
