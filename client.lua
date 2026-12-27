@@ -32,11 +32,11 @@ local function notify(message, notificationType, duration, title)
     })
 end
 
--- Uso: exports['rp_notifications']:Notify('Mensagem', 'success', 5000, 'Sucesso')
+-- Uso: exports['pr-notify']:Notify('Mensagem', 'success', 5000, 'Sucesso')
 exports('Notify', notify)
 
--- Uso: TriggerEvent('rp_notifications:notify', 'Mensagem', 'info', 5000, 'Aviso')
-RegisterNetEvent('rp_notifications:notify', function(message, notificationType, duration, title)
+-- Uso: TriggerEvent('pr-notify:notify', 'Mensagem', 'info', 5000, 'Aviso')
+RegisterNetEvent('pr-notify:notify', function(message, notificationType, duration, title)
     notify(message, notificationType, duration, title)
 end)
 
